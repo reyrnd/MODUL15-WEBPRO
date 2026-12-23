@@ -1,3 +1,4 @@
+import 'dotenv/config';
 import { ValidationPipe } from '@nestjs/common';
 import { NestFactory } from '@nestjs/core';
 import helmet from 'helmet';
@@ -9,8 +10,11 @@ async function bootstrap() {
 
   app.use(helmet());
 
-  // TODO: TP Soal 3 - baca origin CORS dari environment variable
-  app.enableCors({ origin: 'http://localhost:5173' });
+  const corsOrigins = (process.env.CORS_ORIGIN ?? 'http://localhost:5173')
+    .split(',')
+    .map((origin) => origin.trim())
+    .filter(Boolean);
+  app.enableCors({ origin: corsOrigins });
 
   app.useGlobalPipes(
     new ValidationPipe({
@@ -21,7 +25,7 @@ async function bootstrap() {
   );
   app.useGlobalFilters(new HttpExceptionFilter());
 
-  // TODO: TP Soal 3 - baca port dari environment variable
-  await app.listen(3001);
+  const port = Number(process.env.PORT ?? 3001);
+  await app.listen(port);
 }
 bootstrap();
