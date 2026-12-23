@@ -1,0 +1,155 @@
+@import url("https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&family=Space+Grotesk:wght@500;600;700&display=swap");
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Plus Jakarta Sans", "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Space Grotesk", "Plus Jakarta Sans", ui-sans-serif, sans-serif;
+}
+
+html {
+  color-scheme: light;
+}
+
+body {
+  font-family: var(--font-sans);
+  background: #faf6ec;
+  color: #111111;
+  min-height: 100vh;
+}
+
+* {
+  scrollbar-width: thin;
+  scrollbar-color: #111111 transparent;
+}
+
+*::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+*::-webkit-scrollbar-thumb {
+  background: #111111;
+  border-radius: 999px;
+}
+
+/* ---------- App background ---------- */
+
+.app-shell {
+  position: relative;
+  min-height: 100vh;
+  overflow-x: hidden;
+  isolation: isolate;
+}
+
+.app-shell::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background-image: radial-gradient(rgba(17, 17, 17, 0.14) 1.5px, transparent 1.5px);
+  background-size: 22px 22px;
+  mask-image: radial-gradient(circle at 50% 0%, black, transparent 80%);
+}
+
+/* ---------- Neubrutalist surfaces ---------- */
+
+.neo-border {
+  border: 3px solid #111111;
+}
+
+.neo-card {
+  background: #ffffff;
+  border: 3px solid #111111;
+  box-shadow: 6px 6px 0 0 #111111;
+}
+
+.neo-shadow-sm {
+  box-shadow: 3px 3px 0 0 #111111;
+}
+
+.neo-press {
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.neo-press:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: 8px 8px 0 0 #111111;
+}
+
+.neo-press:active {
+  transform: translate(1px, 1px);
+  box-shadow: 2px 2px 0 0 #111111;
+}
+
+.neo-press-sm {
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.neo-press-sm:hover {
+  transform: translate(-1px, -1px);
+  box-shadow: 5px 5px 0 0 #111111;
+}
+
+.neo-press-sm:active {
+  transform: translate(1px, 1px);
+  box-shadow: 1px 1px 0 0 #111111;
+}
+
+.field-base {
+  background: #ffffff;
+  border: 3px solid #111111;
+  transition: box-shadow 0.15s ease, transform 0.15s ease;
+}
+
+.field-base:focus {
+  outline: none;
+  box-shadow: 4px 4px 0 0 #111111;
+  transform: translate(-2px, -2px);
+}
+
+/* ---------- Keyframes ---------- */
+
+@keyframes fade-in-up {
+  from { opacity: 0; transform: translateY(14px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes pop-in {
+  from { opacity: 0; transform: scale(0.92) translateY(8px); }
+  to { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+@keyframes spin-slow {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes float-shape {
+  0%, 100% { transform: translateY(0) rotate(var(--shape-rot, 0deg)); }
+  50% { transform: translateY(-14px) rotate(calc(var(--shape-rot, 0deg) + 6deg)); }
+}
+
+.animate-fade-in-up {
+  animation: fade-in-up 0.6s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-fade-in {
+  animation: fade-in 0.5s ease both;
+}
+
+.animate-pop-in {
+  animation: pop-in 0.35s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-spin-slow {
+  animation: spin-slow 6s linear infinite;
+}
+
+.animate-float-shape {
+  animation: float-shape 7s ease-in-out infinite;
+}
